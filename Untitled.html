@@ -1,0 +1,234 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Thea ❤️</title>
+
+<style>
+body{
+margin:0;
+background:black;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+overflow:hidden;
+color:white;
+}
+
+/* OPEN SCREEN */
+#open{
+position:absolute;
+height:100vh;
+width:100vw;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:black;
+z-index:10;
+}
+
+button{
+padding:16px 32px;
+border:none;
+border-radius:40px;
+font-size:18px;
+cursor:pointer;
+}
+
+/* PHOTOS */
+.photo{
+position:absolute;
+width:240px;
+border-radius:20px;
+box-shadow:0 25px 60px rgba(0,0,0,.7);
+transition:1.2s;
+animation:hover 6s ease-in-out infinite;
+}
+
+@keyframes hover{
+0%{transform:translateY(0);}
+50%{transform:translateY(-25px);}
+100%{transform:translateY(0);}
+}
+
+/* CENTER CARD */
+.center{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+backdrop-filter:blur(14px);
+padding:40px;
+border-radius:30px;
+}
+
+h1{
+font-size:52px;
+margin-bottom:10px;
+}
+
+p{
+font-size:20px;
+max-width:520px;
+}
+
+.yes{
+background:#ff2e63;
+color:white;
+margin-top:15px;
+}
+
+/* HEARTS */
+.heart{
+position:absolute;
+font-size:26px;
+animation:rise 4s linear forwards;
+}
+
+@keyframes rise{
+from{transform:translateY(0);opacity:1;}
+to{transform:translateY(-1000px);opacity:0;}
+}
+
+/* FLASH */
+.flash{
+position:absolute;
+height:100vh;
+width:100vw;
+background:white;
+opacity:0;
+pointer-events:none;
+}
+
+/* YES BANNER */
+#yesBanner{
+position:fixed;
+top:14%;
+left:50%;
+transform:translateX(-50%) scale(.9);
+padding:16px 26px;
+border-radius:999px;
+background:#ff2e63;
+font-weight:800;
+letter-spacing:.5px;
+opacity:0;
+transition:.3s;
+z-index:20;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="careless.mp3" type="audio/mpeg">
+</audio>
+
+<div id="open">
+<h1>For Thea ❤️</h1>
+<button onclick="start()">Open</button>
+</div>
+
+<div id="flash" class="flash"></div>
+<div id="yesBanner">SHE SAID YES ❤️💥</div>
+
+<!-- PHOTOS -->
+<img src="photo1.jpg" class="photo" id="p1">
+<img src="photo2.jpg" class="photo" id="p2">
+<img src="photo3.jpg" class="photo" id="p3">
+<img src="photo4.jpg" class="photo" id="p4">
+<img src="photo5.jpg" class="photo" id="p5">
+<img src="photo6.jpg" class="photo" id="p6">
+
+<div class="center">
+<h1>Thea… will you be my Valentine?</h1>
+<p>
+Three years with you and you're still my easiest decision.
+So this isn't really a question…
+<br><br>
+be my Valentine sexy.
+</p>
+<button class="yes" onclick="celebrate()">Yes ❤️</button>
+</div>
+
+<script>
+const photos = [
+document.getElementById("p1"),
+document.getElementById("p2"),
+document.getElementById("p3"),
+document.getElementById("p4"),
+document.getElementById("p5"),
+document.getElementById("p6")
+];
+
+const spots = [
+{top:"6%", left:"6%"},
+{top:"65%", left:"6%"},
+{top:"8%", right:"6%"},
+{top:"65%", right:"6%"},
+{bottom:"8%", left:"28%"},
+{bottom:"8%", right:"28%"}
+];
+
+function applySpot(photo, spot){
+photo.style.top="auto";
+photo.style.left="auto";
+photo.style.right="auto";
+photo.style.bottom="auto";
+Object.assign(photo.style, spot);
+}
+
+function placePhotos(){
+photos.forEach((photo,i)=> applySpot(photo, spots[i]));
+}
+
+function shuffle(){
+spots.push(spots.shift());
+photos.forEach((photo,i)=>{
+photo.style.opacity="0";
+setTimeout(()=>{
+applySpot(photo, spots[i]);
+photo.style.opacity="1";
+},600);
+});
+}
+
+function start(){
+document.getElementById("open").style.display="none";
+let music=document.getElementById("music");
+music.volume=.35;
+music.play();
+placePhotos();
+setInterval(shuffle,3500);
+}
+
+/* NO POPUPS. ONLY ONSCREEN EFFECTS. */
+function celebrate(){
+let flash=document.getElementById("flash");
+flash.style.opacity=.9;
+setTimeout(()=>flash.style.opacity=0,200);
+
+let banner=document.getElementById("yesBanner");
+banner.style.opacity="1";
+banner.style.transform="translateX(-50%) scale(1)";
+setTimeout(()=>{
+banner.style.opacity="0";
+banner.style.transform="translateX(-50%) scale(.9)";
+},2500);
+
+for(let i=0;i<260;i++){
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.className="heart";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top="85vh";
+heart.style.fontSize=(Math.random()*45+18)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),4000);
+}
+}
+</script>
+
+</body>
+</html>
